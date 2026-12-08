@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unfinished Letters • Letters Never Sent</title>
+  <style>
+    :root {
+      --header-white: rgba(255, 255, 255, 0.92);
+      --card-white: #ffffff;
+      --blue-dark: #23436e;
+      --blue-mid: #4b77b3;
+      --pill-soft: #e3f0fc;
+      --wax-gradient: linear-gradient(135deg, #6ba4eb 0%, #487ec9 100%);
+      --text-main: #1f3759;
+      --text-muted: #567296;
+      --border-soft: #cde0f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      background-color: #f6efe6;
+      background-image: url("bg.jpg");
+      background-repeat: repeat;
+      background-size: 380px auto;
+      background-attachment: fixed;
+      color: var(--text-main);
+      padding-bottom: 70px;
+    }
+
+    .top-bar {
+      background: var(--header-white);
+      backdrop-filter: blur(8px);
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(35, 67, 110, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-bar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin: 0;
+      text-decoration: none;
+    }
+
+    .home-back-btn {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      text-decoration: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--pill-soft);
+      color: var(--blue-dark);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .header-card {
+      background: var(--card-white);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 20px rgba(35, 67, 110, 0.08);
+    }
+
+    .page-title { font-size: 1.85rem; font-weight: 700; color: var(--blue-dark); margin: 0 0 6px; }
+    .page-subtitle { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.94rem; color: var(--text-muted); margin: 0; }
+
+    .write-card {
+      background: var(--card-white);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 28px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 20px rgba(35, 67, 110, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.96rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #ffffff;
+      color: #1f3759;
+    }
+
+    input[type="text"]:focus, textarea:focus { outline: none; border-color: #6ba4eb; }
+    .form-row input[type="text"] { flex: 1; min-width: 200px; }
+    textarea { min-height: 140px; resize: vertical; line-height: 1.65; }
+
+    .btn-seal {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--wax-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: flex-end;
+      box-shadow: 0 4px 12px rgba(72, 126, 201, 0.3);
+    }
+
+    .letters-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .envelope-item {
+      background: var(--card-white);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px dashed #9ec3ed;
+      box-shadow: 0 6px 18px rgba(35, 67, 110, 0.08);
+    }
+
+    .envelope-top {
+      background: linear-gradient(180deg, #d6e8fa 0%, #eaf3fc 100%);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 12px;
+    }
+
+    .envelope-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-seal {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--wax-gradient);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      border: 2px solid #ffffff;
+    }
+
+    .letter-to { font-size: 1.12rem; font-weight: 700; color: var(--blue-dark); margin: 0 0 2px; }
+    .letter-subject { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+    .envelope-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-hint {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue-mid);
+    }
+
+    .btn-delete {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: transparent;
+      border: none;
+      color: #7c97ba;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-delete:hover { color: #e11d48; }
+
+    .letter-paper {
+      display: none;
+      padding: 24px 26px;
+      background: #fffdfb;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    .envelope-item.open .letter-paper { display: block; }
+
+    .draft-text {
+      white-space: pre-wrap;
+      margin: 0 0 16px;
+    }
+
+    .btn-continue {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--pill-soft);
+      color: var(--blue-dark);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-continue:hover {
+      background: #cfe3f8;
+    }
+
+    .empty-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px dashed #a8c9f0;
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="site-brand">✉️ Letters Never Sent</a>
+      <a href="index.html" class="home-back-btn">← Envelopes</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="header-card">
+      <h1 class="page-title">📮 Unfinished Letters</h1>
+      <p class="page-subtitle">Drafts you might return to someday.</p>
+    </div>
+
+    <div class="write-card">
+      <div class="form-row">
+        <input type="text" id="draftTitleInput" placeholder="Draft title or who it's for...">
+        <input type="text" id="draftNoteInput" placeholder="Where you left off (optional)...">
+      </div>
+      <textarea id="letterBody" placeholder="Start writing your draft here..."></textarea>
+      <button type="button" id="sealBtn" class="btn-seal">Save Draft 📮</button>
+    </div>
+
+    <div class="letters-grid" id="lettersList"></div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'lettersNeverSent_unfinished_v1';
+    let letters = [];
+    let editingId = null;
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) letters = JSON.parse(saved);
+    } catch (e) {
+      letters = [];
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(letters));
+      } catch (e) {}
+    }
+
+    function escapeText(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function render() {
+      const container = document.getElementById('lettersList');
+      if (letters.length === 0) {
+        container.innerHTML = '<div class="empty-box">No unfinished drafts yet. Start writing one above whenever inspiration hits!</div>';
+        return;
+      }
+
+      container.innerHTML = letters.map(item => {
+        return '<div class="envelope-item" data-id="' + item.id + '">' +
+          '<div class="envelope-top">' +
+            '<div class="envelope-left">' +
+              '<div class="mini-seal">📮</div>' +
+              '<div>' +
+                '<h3 class="letter-to">' + escapeText(item.title) + '</h3>' +
+                '<p class="letter-subject">' + escapeText(item.note) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="envelope-actions">' +
+              '<span class="toggle-hint">Click to open</span>' +
+              '<button type="button" class="btn-delete" data-del="' + item.id + '">Delete</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="letter-paper">' +
+            '<p class="draft-text">' + escapeText(item.body) + '</p>' +
+            '<button type="button" class="btn-continue" data-edit="' + item.id + '">✏️ Continue Writing</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    document.getElementById('sealBtn').addEventListener('click', function () {
+      const titleEl = document.getElementById('draftTitleInput');
+      const noteEl = document.getElementById('draftNoteInput');
+      const bodyEl = document.getElementById('letterBody');
+
+      const title = titleEl.value.trim();
+      const note = noteEl.value.trim();
+      const body = bodyEl.value.trim();
+
+      if (!body) {
+        alert('Please write part of your draft first!');
+        return;
+      }
+
+      if (editingId !== null) {
+        letters = letters.map(item => {
+          if (item.id === editingId) {
+            return {
+              id: item.id,
+              title: title || 'Untitled Draft',
+              note: note || 'Work in progress...',
+              body: body
+            };
+          }
+          return item;
+        });
+        editingId = null;
+        document.getElementById('sealBtn').textContent = 'Save Draft 📮';
+      } else {
+        letters.unshift({
+          id: Date.now(),
+          title: title || 'Untitled Draft',
+          note: note || 'Work in progress...',
+          body: body
+        });
+      }
+
+      persist();
+      titleEl.value = '';
+      noteEl.value = '';
+      bodyEl.value = '';
+      render();
+    });
+
+    document.getElementById('lettersList').addEventListener('click', function (e) {
+      const delBtn = e.target.closest('.btn-delete');
+      if (delBtn) {
+        e.stopPropagation();
+        const id = Number(delBtn.getAttribute('data-del'));
+        letters = letters.filter(item => item.id !== id);
+        persist();
+        render();
+        return;
+      }
+
+      const editBtn = e.target.closest('.btn-continue');
+      if (editBtn) {
+        e.stopPropagation();
+        const id = Number(editBtn.getAttribute('data-edit'));
+        const draft = letters.find(item => item.id === id);
+        if (!draft) return;
+
+        document.getElementById('draftTitleInput').value = draft.title;
+        document.getElementById('draftNoteInput').value = draft.note;
+        document.getElementById('letterBody').value = draft.body;
+        editingId = id;
+        document.getElementById('sealBtn').textContent = 'Update Draft 📮';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const topBar = e.target.closest('.envelope-top');
+      if (topBar) {
+        const card = topBar.parentElement;
+        card.classList.toggle('open');
+        const hint = card.querySelector('.toggle-hint');
+        hint.textContent = card.classList.contains('open') ? 'Close draft' : 'Click to open';
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

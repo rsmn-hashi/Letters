@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To No One in Particular • Letters Never Sent</title>
+  <style>
+    :root {
+      --header-white: rgba(255, 255, 255, 0.92);
+      --card-white: #ffffff;
+      --blue-dark: #23436e;
+      --blue-mid: #4b77b3;
+      --pill-soft: #e3f0fc;
+      --wax-gradient: linear-gradient(135deg, #6ba4eb 0%, #487ec9 100%);
+      --text-main: #1f3759;
+      --text-muted: #567296;
+      --border-soft: #cde0f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      background-color: #f6efe6;
+      background-image: url("bg.jpg");
+      background-repeat: repeat;
+      background-size: 380px auto;
+      background-attachment: fixed;
+      color: var(--text-main);
+      padding-bottom: 80px;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      background: var(--header-white);
+      backdrop-filter: blur(8px);
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(35, 67, 110, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-bar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin: 0;
+      text-decoration: none;
+    }
+
+    .home-back-btn {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      text-decoration: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--pill-soft);
+      color: var(--blue-dark);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .header-card {
+      background: var(--card-white);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 20px rgba(35, 67, 110, 0.08);
+    }
+
+    .page-title { font-size: 1.85rem; font-weight: 700; color: var(--blue-dark); margin: 0 0 6px; }
+    .page-subtitle { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.94rem; color: var(--text-muted); margin: 0; }
+
+    .write-card {
+      background: var(--card-white);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 26px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 20px rgba(35, 67, 110, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.96rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #ffffff;
+      color: #1f3759;
+    }
+
+    input[type="text"]:focus, textarea:focus { outline: none; border-color: #6ba4eb; }
+    .form-row input[type="text"] { flex: 1; min-width: 200px; }
+    textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+
+    .btn-seal {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--wax-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: flex-end;
+      box-shadow: 0 4px 12px rgba(72, 126, 201, 0.3);
+    }
+
+    .sky-field {
+      position: relative;
+      min-height: 320px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(4px);
+      border: 1.5px dashed #a8c9f0;
+      border-radius: 26px;
+      padding: 36px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 34px 28px;
+      overflow: hidden;
+    }
+
+    @keyframes floatCloud {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      33% { transform: translateY(-10px) translateX(6px); }
+      66% { transform: translateY(-4px) translateX(-6px); }
+    }
+
+    .cloud-wrapper {
+      position: relative;
+      cursor: pointer;
+      animation: floatCloud 5.5s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+
+    .cloud-wrapper:nth-child(2n) { animation-duration: 6.5s; animation-delay: -1.5s; }
+    .cloud-wrapper:nth-child(3n) { animation-duration: 7.2s; animation-delay: -3s; }
+    .cloud-wrapper:hover { transform: scale(1.06); }
+
+    .cloud-bubble {
+      position: relative;
+      background: #ffffff;
+      padding: 18px 26px;
+      border-radius: 50px;
+      box-shadow: 0 8px 20px rgba(72, 126, 201, 0.16);
+      border: 1.5px solid #d6e8fa;
+      text-align: center;
+      min-width: 170px;
+      max-width: 230px;
+    }
+
+    .cloud-bubble::before,
+    .cloud-bubble::after {
+      content: '';
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .cloud-bubble::before {
+      width: 64px;
+      height: 64px;
+      top: -24px;
+      left: 24px;
+      border-top: 1.5px solid #d6e8fa;
+    }
+
+    .cloud-bubble::after {
+      width: 48px;
+      height: 48px;
+      top: -16px;
+      right: 26px;
+      border-top: 1.5px solid #d6e8fa;
+    }
+
+    .cloud-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin: 0 0 4px;
+    }
+
+    .cloud-hint {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--blue-mid);
+      margin: 0;
+    }
+
+    .raindrop {
+      position: fixed;
+      width: 3px;
+      height: 16px;
+      background: linear-gradient(180deg, rgba(107, 164, 235, 0.1), #5287cf);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 90;
+      animation: fallDrop 0.85s linear forwards;
+    }
+
+    @keyframes fallDrop {
+      0% { transform: translateY(-20px); opacity: 0.9; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 55, 89, 0.35);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    @keyframes rainLetterDown {
+      0% { transform: translateY(-120px) rotate(-2deg); opacity: 0; }
+      100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    }
+
+    .rained-paper {
+      background: #fffdfb;
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      padding: 28px;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 18px 40px rgba(35, 67, 110, 0.22);
+      animation: rainLetterDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .paper-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .paper-title { font-size: 1.3rem; font-weight: 700; color: var(--blue-dark); margin: 0 0 4px; }
+    .paper-tag { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
+    .paper-body {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      max-height: 55vh;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+
+    .paper-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-delete {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: transparent;
+      border: none;
+      color: #e11d48;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-close {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--pill-soft);
+      color: var(--blue-dark);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty-sky {
+      text-align: center;
+      color: var(--text-muted);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="site-brand">✉️ Letters Never Sent</a>
+      <a href="index.html" class="home-back-btn">← Envelopes</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="header-card">
+      <h1 class="page-title">☁️ To No One in Particular</h1>
+      <p class="page-subtitle">Release your thoughts into a floating cloud—click any cloud to rain the letter down.</p>
+    </div>
+
+    <div class="write-card">
+      <div class="form-row">
+        <input type="text" id="titleInput" placeholder="Cloud title... (e.g. 2:00 AM thoughts)">
+        <input type="text" id="tagInput" placeholder="Little note or date (optional)...">
+      </div>
+      <textarea id="letterBody" placeholder="Let your thoughts float into the sky..."></textarea>
+      <button type="button" id="sealBtn" class="btn-seal">Release into Cloud ☁️</button>
+    </div>
+
+    <div class="sky-field" id="skyField"></div>
+  </main>
+
+  <div class="modal-backdrop" id="rainModal">
+    <div class="rained-paper">
+      <div class="paper-top">
+        <div>
+          <h2 class="paper-title" id="modalTitle"></h2>
+          <p class="paper-tag" id="modalTag"></p>
+        </div>
+        <span>🌧️💌</span>
+      </div>
+      <div class="paper-body" id="modalBody"></div>
+      <div class="paper-actions">
+        <button type="button" class="btn-delete" id="modalDeleteBtn">Delete Letter</button>
+        <button type="button" class="btn-close" id="modalCloseBtn">Send Back to Cloud ☁️</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'lettersNeverSent_noOne_v1';
+    let letters = [];
+    let activeLetterId = null;
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) letters = JSON.parse(saved);
+    } catch (e) {
+      letters = [];
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(letters));
+      } catch (e) {}
+    }
+
+    function escapeText(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function triggerRainShower() {
+      for (let i = 0; i < 36; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'raindrop';
+        drop.style.left = Math.random() * 100 + 'vw';
+        drop.style.top = (Math.random() * -120) + 'px';
+        drop.style.animationDuration = (0.55 + Math.random() * 0.45) + 's';
+        drop.style.animationDelay = (Math.random() * 0.25) + 's';
+        document.body.appendChild(drop);
+        setTimeout(() => drop.remove(), 1200);
+      }
+    }
+
+    function renderSky() {
+      const sky = document.getElementById('skyField');
+      if (letters.length === 0) {
+        sky.innerHTML = '<div class="empty-sky">The sky is clear right now. Write a thought above to float your first cloud!</div>';
+        return;
+      }
+
+      sky.innerHTML = letters.map(item => {
+        return '<div class="cloud-wrapper" data-id="' + item.id + '">' +
+          '<div class="cloud-bubble">' +
+            '<h3 class="cloud-title">☁️ ' + escapeText(item.title) + '</h3>' +
+            '<p class="cloud-hint">Tap to rain letter</p>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    document.getElementById('sealBtn').addEventListener('click', function () {
+      const titleEl = document.getElementById('titleInput');
+      const tagEl = document.getElementById('tagInput');
+      const bodyEl = document.getElementById('letterBody');
+
+      const title = titleEl.value.trim();
+      const tag = tagEl.value.trim();
+      const body = bodyEl.value.trim();
+
+      if (!body) {
+        alert('Please write your thought first!');
+        return;
+      }
+
+      letters.unshift({
+        id: Date.now(),
+        title: title || 'Floating Thought',
+        tag: tag || 'Drifting in the sky',
+        body: body
+      });
+
+      persist();
+      titleEl.value = '';
+      tagEl.value = '';
+      bodyEl.value = '';
+      renderSky();
+    });
+
+    document.getElementById('skyField').addEventListener('click', function (e) {
+      const cloud = e.target.closest('.cloud-wrapper');
+      if (!cloud) return;
+
+      const id = Number(cloud.getAttribute('data-id'));
+      const found = letters.find(item => item.id === id);
+      if (!found) return;
+
+      activeLetterId = id;
+      triggerRainShower();
+
+      document.getElementById('modalTitle').textContent = found.title;
+      document.getElementById('modalTag').textContent = found.tag;
+      document.getElementById('modalBody').textContent = found.body;
+      document.getElementById('rainModal').classList.add('show');
+    });
+
+    document.getElementById('modalCloseBtn').addEventListener('click', function () {
+      document.getElementById('rainModal').classList.remove('show');
+    });
+
+    document.getElementById('rainModal').addEventListener('click', function (e) {
+      if (e.target.id === 'rainModal') {
+        document.getElementById('rainModal').classList.remove('show');
+      }
+    });
+
+    document.getElementById('modalDeleteBtn').addEventListener('click', function () {
+      if (activeLetterId === null) return;
+      letters = letters.filter(item => item.id !== activeLetterId);
+      persist();
+      document.getElementById('rainModal').classList.remove('show');
+      renderSky();
+    });
+
+    renderSky();
+  </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letters Never Sent</title>
+  <style>
+    :root {
+      --bg-warm-blue: #e4f0fb;
+      --header-white: rgba(255, 255, 255, 0.92);
+      --card-white: #ffffff;
+      --flap-blue: #d6e8fa;
+      --blue-dark: #23436e;
+      --blue-mid: #4b77b3;
+      --wax-gradient: linear-gradient(135deg, #6ba4eb 0%, #487ec9 100%);
+      --text-main: #1f3759;
+      --text-muted: #567296;
+      --border-soft: #cde0f5;
+    }
+
+    * { box-sizing: border-box; }
+
+     body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      background-color: #f6efe6;
+      background-image: url("bg.jpg");
+      background-repeat: repeat;
+      background-size: 380px auto;
+      background-attachment: fixed;
+      color: var(--text-main);
+      padding-bottom: 70px;
+    }
+
+    .top-bar {
+      background: var(--header-white);
+      backdrop-filter: blur(8px);
+      padding: 18px 20px;
+      box-shadow: 0 2px 14px rgba(35, 67, 110, 0.07);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-bar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .site-brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .hero-card {
+      background: var(--card-white);
+      border-radius: 22px;
+      padding: 26px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 22px rgba(72, 126, 201, 0.1);
+      border: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin: 0 0 8px;
+    }
+
+    .hero-sub {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .envelope-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .envelope-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .envelope-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .envelope-card {
+      background: var(--card-white);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 6px 18px rgba(35, 67, 110, 0.08);
+      text-align: center;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(72, 126, 201, 0.18);
+    }
+
+    .envelope-flap {
+      height: 44px;
+      background: linear-gradient(180deg, #cfe3f8 0%, #e3f0fc 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .wax-seal {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--wax-gradient);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin: -25px auto 12px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 10px rgba(72, 126, 201, 0.35);
+      border: 2px solid #ffffff;
+    }
+
+    .envelope-body {
+      padding: 0 20px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .envelope-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin: 0 0 6px;
+    }
+
+    .envelope-desc {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: 0 0 14px;
+    }
+
+    .open-tag {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blue-mid);
+      letter-spacing: 0.4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <h1 class="site-brand">✉️ Letters Never Sent</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-card">
+      <h2 class="hero-title">Letters Never Sent</h2>
+      <p class="hero-sub">Little sealed envelopes for words meant to be written, even if they're never sent.</p>
+    </div>
+
+    <div class="envelope-grid">
+      <a href="to-someone.html" class="envelope-link">
+        <div class="envelope-card">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">💌</div>
+          <div class="envelope-body">
+            <div>
+              <h3 class="envelope-title">To Someone</h3>
+              <p class="envelope-desc">Letters addressed to people, whether you send them or not.</p>
+            </div>
+            <span class="open-tag">Open Envelope →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="past-self.html" class="envelope-link">
+        <div class="envelope-card">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">🕰️</div>
+          <div class="envelope-body">
+            <div>
+              <h3 class="envelope-title">To My Past Self</h3>
+              <p class="envelope-desc">Things you wish you could tell your younger self.</p>
+            </div>
+            <span class="open-tag">Open Envelope →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="future-self.html" class="envelope-link">
+        <div class="envelope-card">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">🌱</div>
+          <div class="envelope-body">
+            <div>
+              <h3 class="envelope-title">To My Future Self</h3>
+              <p class="envelope-desc">Hopes, questions, and predictions.</p>
+            </div>
+            <span class="open-tag">Open Envelope →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="no-one.html" class="envelope-link">
+        <div class="envelope-card">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">☁️</div>
+          <div class="envelope-body">
+            <div>
+              <h3 class="envelope-title">To No One in Particular</h3>
+              <p class="envelope-desc">Random thoughts that deserve a place somewhere.</p>
+            </div>
+            <span class="open-tag">Open Envelope →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="never-meet.html" class="envelope-link">
+        <div class="envelope-card">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">⭐</div>
+          <div class="envelope-body">
+            <div>
+              <h3 class="envelope-title">To Someone I'll Never Meet</h3>
+              <p class="envelope-desc">Letters to fictional characters, strangers, or people you admire.</p>
+            </div>
+            <span class="open-tag">Open Envelope →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="unfinished.html" class="envelope-link">
+        <div class="envelope-card">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">📮</div>
+          <div class="envelope-body">
+            <div>
+              <h3 class="envelope-title">Unfinished Letters</h3>
+              <p class="envelope-desc">Drafts you might return to someday.</p>
+            </div>
+            <span class="open-tag">Open Envelope →</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </main>
+
+</body>
+</html>
